@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Esther ❤️</title>
+<style>
+   body {
+       margin: 0;
+       height: 100vh;
+       overflow: hidden;
+       font-family: 'Segoe UI', sans-serif;
+       background: linear-gradient(135deg, #ff758c, #ff7eb3);
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       flex-direction: column;
+       text-align: center;
+       color: white;
+   }
+   h1 {
+       font-size: 3.2em;
+       margin-bottom: 10px;
+       animation: fadeIn 2s ease-in-out;
+   }
+   p {
+       font-size: 1.3em;
+       opacity: 0.9;
+       margin-bottom: 40px;
+   }
+   .btn {
+       padding: 15px 35px;
+       font-size: 1.2em;
+       border: none;
+       border-radius: 12px;
+       cursor: pointer;
+       margin: 20px;
+       position: absolute;
+       transition: all 0.2s ease;
+   }
+   #yesBtn {
+       background-color: #ff4d6d;
+       left: 40%;
+       top: 65%;
+   }
+   #noBtn {
+       background-color: #333;
+       left: 55%;
+       top: 65%;
+   }
+   #success {
+       display: none;
+       font-size: 2.2em;
+       margin-top: 30px;
+       animation: fadeIn 1s ease-in-out;
+   }
+   @keyframes fadeIn {
+       from {opacity: 0;}
+       to {opacity: 1;}
+   }
+   .heart {
+       position: absolute;
+       color: rgba(255,255,255,0.7);
+       font-size: 20px;
+       animation: float 6s linear infinite;
+   }
+   @keyframes float {
+       0% { transform: translateY(100vh) scale(0.5); opacity: 0;}
+       50% { opacity: 1;}
+       100% { transform: translateY(-10vh) scale(1.2); opacity: 0;}
+   }
+</style>
+</head>
+<body>
+<h1>Hello Esther Valk (Cutie pie 💘), will you be my forever Valentine?</h1>
+<button id="yesBtn" class="btn">Yes 💖</button>
+<button id="noBtn" class="btn">No 😢</button>
+<div id="success">Yayyyy!!!!!!! You just made me the happiest person alive ❤️🥰</div>
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const success = document.getElementById("success");
+// Runaway "No" button
+noBtn.addEventListener("mouseover", () => {
+   const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+   const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+   noBtn.style.left = x + "px";
+   noBtn.style.top = y + "px";
+});
+// Yes button action
+yesBtn.addEventListener("click", () => {
+   success.style.display = "block";
+});
+// Floating hearts
+function createHeart() {
+   const heart = document.createElement("div");
+   heart.classList.add("heart");
+   heart.innerText = "💖";
+   heart.style.left = Math.random() * 100 + "vw";
+   heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+   document.body.appendChild(heart);
+   setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+</script>
+</body>
+</html>
